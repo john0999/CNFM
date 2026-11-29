@@ -10,6 +10,8 @@
 
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilos de KaTeX: sin ellos cada fórmula se ve duplicada y las raíces se estiran -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <link rel="shortcut icon" href="./images/Quantix.png" type="image/x-icon">
   <meta name="google-site-verification" content="Tc-0V6ilLD4A8wTvJerVbH_MlZEUp5BbD04iMifJAuI" />
   <!-- CSS modular -->
@@ -55,8 +57,10 @@
           <div class="panel-materias" id="panelMaterias" role="menu"></div>
         </div>
 
+        <a href="#/quiz" data-route="quiz"><i class="fa-solid fa-clipboard-question" style="color: #f59e0b;"></i> Quizzes</a>
         <a href="#/simuladores" data-route="simuladores"><i class="fa-solid fa-atom" style="color: #8b5cf6;"></i> Simuladores</a>
         <a href="#/herramientas" data-route="herramientas"><i class="fa-solid fa-screwdriver-wrench" style="color: #475569;"></i> Herramientas</a>
+        <a href="#/agente" data-route="agente" class="nav-cientia"><i class="fa-solid fa-robot"></i> CienTIA</a>
       </nav>
     </div>
   </header>

@@ -74,6 +74,7 @@ const VistaAgente = {
                  maxlength="${a.config.maxLargoMensaje}"
                  style="
                    flex: 1;
+                   min-width: 0;
                    padding: 0.9rem 1.2rem;
                    border: 2px solid #e2e8f0;
                    border-radius: 12px;
@@ -171,6 +172,8 @@ const VistaAgente = {
     window.renderMathInElement(elemento, {
       delimiters: [
         { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
         { left: '$', right: '$', display: false }
       ],
       throwOnError: false
@@ -184,30 +187,73 @@ const VistaAgente = {
     return div.innerHTML.replace(/\n/g, '<br>');
   },
 
-  // Formatear markdown básico en respuestas de la IA
+  // Formatear el markdown de las respuestas de la IA (títulos, listas, citas, negritas)
+  // sin tocar las fórmulas, que después dibuja KaTeX.
   formatearMarkdown(texto) {
-    let html = texto;
+    const escapar = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-    // Escapar HTML primero (seguridad)
-    html = html
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+    // 1) Apartar las fórmulas para que el markdown no las altere (p. ej. un * dentro de $...$)
+    const formulas = [];
+    const apartar = (m) => `\u0000${formulas.push(escapar(m)) - 1}\u0000`;
+    let fuente = texto
+      .replace(/\$\$[\s\S]+?\$\$/g, apartar)
+      .replace(/\\\[[\s\S]+?\\\]/g, apartar)
+      .replace(/\\\([\s\S]+?\\\)/g, apartar)
+      .replace(/\$[^\$\n]+?\$/g, apartar);
 
-    // Negritas: **texto**
-    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    // 2) Formato dentro de una línea
+    const enLinea = (t) => escapar(t)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>')
+      .replace(/`(.+?)`/g, '<code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;font-size:0.9em;">$1</code>');
 
-    // Cursivas: *texto*
-    html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    // 3) Bloques: títulos, citas, listas y párrafos
+    const salida = [];
+    let lista = null;      // 'ul' | 'ol'
+    let parrafo = [];
+    const cerrarParrafo = () => {
+      if (parrafo.length) salida.push(`<p style="margin:0.4rem 0;">${parrafo.join('<br>')}</p>`);
+      parrafo = [];
+    };
+    const cerrarLista = () => {
+      if (lista) salida.push(`</${lista}>`);
+      lista = null;
+    };
+    const abrirLista = (tipo) => {
+      if (lista === tipo) return;
+      cerrarLista();
+      salida.push(`<${tipo} style="margin:0.4rem 0;padding-left:1.4rem;">`);
+      lista = tipo;
+    };
 
-    // Código inline: `texto`
-    html = html.replace(/`(.+?)`/g, '<code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;font-size:0.9em;">$1</code>');
+    for (const linea of fuente.split('\n')) {
+      const limpia = linea.trim();
+      let m;
+      if (!limpia) { cerrarParrafo(); cerrarLista(); continue; }
+      if (/^(-{3,}|\*{3,})$/.test(limpia)) {
+        cerrarParrafo(); cerrarLista();
+        salida.push('<hr style="border:none;border-top:1px solid #cbd5e1;margin:0.6rem 0;">');
+      } else if ((m = limpia.match(/^#{1,6}\s+(.*)$/))) {
+        cerrarParrafo(); cerrarLista();
+        salida.push(`<p style="margin:0.7rem 0 0.3rem;font-weight:700;color:#0f766e;">${enLinea(m[1])}</p>`);
+      } else if ((m = limpia.match(/^>\s?(.*)$/))) {
+        cerrarParrafo(); cerrarLista();
+        salida.push(`<blockquote style="margin:0.4rem 0;padding:0.3rem 0.8rem;border-left:3px solid #0d9488;background:#fff;border-radius:4px;">${enLinea(m[1])}</blockquote>`);
+      } else if ((m = limpia.match(/^[-*•]\s+(.*)$/))) {
+        cerrarParrafo(); abrirLista('ul');
+        salida.push(`<li>${enLinea(m[1])}</li>`);
+      } else if ((m = limpia.match(/^\d+[.)]\s+(.*)$/))) {
+        cerrarParrafo(); abrirLista('ol');
+        salida.push(`<li>${enLinea(m[1])}</li>`);
+      } else {
+        cerrarLista();
+        parrafo.push(enLinea(limpia));
+      }
+    }
+    cerrarParrafo(); cerrarLista();
 
-    // Saltos de línea
-    html = html.replace(/\n\n/g, '</p><p style="margin:0.6rem 0;">');
-    html = html.replace(/\n/g, '<br>');
-
-    return '<p style="margin:0;">' + html + '</p>';
+    // 4) Devolver las fórmulas intactas
+    return salida.join('').replace(/\u0000(\d+)\u0000/g, (_, i) => formulas[i]);
   },
 
   usarSugerencia(indice) {

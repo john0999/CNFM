@@ -2,6 +2,50 @@
    APP - Punto de entrada (actualizado para Router v2)
 ========================================================== */
 
+/* ===== Menú en celular =====
+   El encabezado es fijo (sticky), así que el menú debe caber en el espacio
+   que queda debajo de él; si no, lo que sobra no se puede alcanzar. */
+const esMenuMovil = () => window.matchMedia('(max-width: 700px)').matches;
+
+const ajustarAlturaNav = () => {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const abierto = esMenuMovil() && nav.classList.contains('activo');
+  // Respaldo: con el menú abierto, el encabezado completo también puede desplazarse
+  nav.closest('.header')?.classList.toggle('menu-abierto', abierto);
+  if (!abierto) {
+    nav.style.maxHeight = '';
+    return;
+  }
+  // Posición real del menú, sin el desplazamiento de su animación de entrada
+  const desplazamiento = new DOMMatrixReadOnly(getComputedStyle(nav).transform).m42 || 0;
+  const arriba = nav.getBoundingClientRect().top - desplazamiento;
+  const disponible = window.innerHeight - arriba - 12;
+  nav.style.maxHeight = `${Math.max(disponible, 200)}px`;
+};
+
+/* ===== «Ponte a prueba»: acceso al quiz al final de cada semestre ===== */
+window.alRenderizarVista = (contenedor, { ruta, id }) => {
+  if (typeof MATERIAS === 'undefined' || typeof VistaQuiz === 'undefined') return;
+  const materia = MATERIAS.find(m => m.id === ruta);
+  if (!materia || !id?.startsWith('semestre-')) return;
+
+  const sem = id.slice('semestre-'.length);
+  const preguntas = VistaQuiz.preguntasDeSemestre(materia, sem).length;
+  if (!preguntas) return;
+
+  const invitacion = document.createElement('div');
+  invitacion.className = 'quiz-invitacion';
+  invitacion.style.setProperty('--materia', materia.color);
+  invitacion.innerHTML = `
+    <div>
+      <strong>📝 ¿Listo para ponerte a prueba?</strong>
+      <small>Quiz del semestre con preguntas al azar de todos los temas y explicación de cada respuesta.</small>
+    </div>
+    <a href="#/quiz/${materia.id}/sem-${sem}">Hacer el quiz →</a>`;
+  contenedor.appendChild(invitacion);
+};
+
 /* ===== Menú desplegable «Materias» =====
    Se construye desde MATERIAS (js/data/materias.js): agregar una
    materia al catálogo la agrega automáticamente al menú. */
@@ -64,6 +108,12 @@ const MenuMaterias = {
     this.contenedor.classList.add('abierto');
     this.boton.setAttribute('aria-expanded', 'true');
     this.acomodarPanel();
+    if (esMenuMovil()) {
+      ajustarAlturaNav();
+      // Sube el botón «Materias» al inicio del menú para que se vean las materias
+      const nav = document.getElementById('nav');
+      nav.scrollTo({ top: this.contenedor.offsetTop - nav.offsetTop - 8, behavior: 'smooth' });
+    }
   },
 
   // En pantalla grande el panel flota: se recorre a la izquierda si no cabe a la derecha
@@ -134,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   Router.registrar('quiz',
     (c, params) => VistaQuiz.render(c, params),
-    { titulo: 'Quiz Interactivo' }
+    { titulo: 'Quizzes' }
   );
 
   Router.registrar('contexto',
@@ -191,13 +241,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== Menú móvil =====
   document.getElementById('menuBtn')?.addEventListener('click', () => {
-    document.getElementById('nav').classList.toggle('activo');
+    const nav = document.getElementById('nav');
+    nav.classList.toggle('activo');
+    nav.scrollTop = 0;
+    ajustarAlturaNav();
   });
+  window.addEventListener('resize', ajustarAlturaNav);
+  document.getElementById('nav')?.addEventListener('animationend', ajustarAlturaNav);
 
   // ===== Cerrar menú al hacer click en link =====
   document.querySelectorAll('.nav a').forEach(a => {
     a.addEventListener('click', () => {
       document.getElementById('nav').classList.remove('activo');
+      ajustarAlturaNav();
     });
   });
 

@@ -150,6 +150,10 @@ const Router = {
         query,
         ruta
       });
+      // Gancho para agregar elementos comunes a varias vistas (p. ej. el acceso al quiz)
+      if (typeof window.alRenderizarVista === 'function') {
+        window.alRenderizarVista(contenedor, { ruta, id, params });
+      }
     } catch (error) {
       console.error('❌ Error al ejecutar ruta:', error);
       contenedor.innerHTML = `
