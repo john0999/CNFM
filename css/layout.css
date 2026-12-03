@@ -153,6 +153,8 @@
   z-index: 120;
   width: 580px;
   max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 110px); /* en pantallas bajas el panel se desplaza */
+  overflow-y: auto;
   padding: 1rem 1.1rem 1.1rem;
   background: var(--blanco);
   border-radius: 16px;

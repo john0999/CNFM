@@ -40,7 +40,7 @@ window.alRenderizarVista = (contenedor, { ruta, id }) => {
   invitacion.innerHTML = `
     <div>
       <strong>📝 ¿Listo para ponerte a prueba?</strong>
-      <small>Quiz del semestre con preguntas al azar de todos los temas y explicación de cada respuesta.</small>
+      <small>Quiz del ${materia.unidad || 'semestre'} con preguntas al azar de todos los temas y explicación de cada respuesta.</small>
     </div>
     <a href="#/quiz/${materia.id}/sem-${sem}">Hacer el quiz →</a>`;
   contenedor.appendChild(invitacion);
@@ -182,6 +182,21 @@ document.addEventListener('DOMContentLoaded', () => {
     { titulo: 'Cultura Digital' }
   );
 
+  Router.registrar('ciencias-sociales',
+    (c, params) => VistaCienciasSociales.render(c, params),
+    { titulo: 'Ciencias Sociales' }
+  );
+
+  Router.registrar('laboratorio-investigacion',
+    (c, params) => VistaLaboratorioInvestigacion.render(c, params),
+    { titulo: 'Laboratorio de Investigación' }
+  );
+
+  Router.registrar('formacion-socioemocional',
+    (c, params) => VistaFormacionSocioemocional.render(c, params),
+    { titulo: 'Formación Socioemocional' }
+  );
+
   Router.registrar('quiz',
     (c, params) => VistaQuiz.render(c, params),
     { titulo: 'Quizzes' }
@@ -203,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   Router.registrar('simuladores',
-    (c) => VistaSimuladores.render(c),
+    (c, params) => VistaSimuladores.render(c, params),
     { titulo: 'Simuladores Interactivos' }
   );
 

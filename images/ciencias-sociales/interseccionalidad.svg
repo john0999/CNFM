@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img"><title>Interseccionalidad: género, clase y origen étnico</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+    <circle cx="170" cy="130" r="95" fill="#be123c" fill-opacity="0.22" stroke="#be123c" stroke-width="3"/>
+    <circle cx="290" cy="130" r="95" fill="#c2410c" fill-opacity="0.22" stroke="#c2410c" stroke-width="3"/>
+    <circle cx="230" cy="215" r="95" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="3"/>
+    <text x="125" y="105" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#9f1239">GÉNERO</text>
+    <text x="335" y="105" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#9a3412">CLASE SOCIAL</text>
+    <text x="230" y="285" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#5b21b6">ORIGEN ÉTNICO</text>
+    <text x="230" y="160" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="bold">experiencia</text>
+    <text x="230" y="176" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="bold">particular</text>
+    <text x="230" y="318" font-family="Arial, sans-serif" font-size="11" text-anchor="middle"  fill="#475569">También influyen la edad, la orientación sexual o una discapacidad</text></svg>

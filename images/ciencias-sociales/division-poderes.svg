@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" role="img"><title>División de poderes en México</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+    <polygon points="270,18 500,82 40,82" fill="#c2410c" fill-opacity="0.15" stroke="#c2410c" stroke-width="2.5"/>
+    <text x="270" y="58" font-family="Arial, sans-serif" font-size="13" text-anchor="middle"  font-weight="bold" fill="#9a3412">SUPREMO PODER DE LA FEDERACIÓN</text>
+    <line x1="95" y1="82" x2="95" y2="120" stroke="#334155" stroke-width="2"/>
+    <line x1="270" y1="82" x2="270" y2="120" stroke="#334155" stroke-width="2"/>
+    <line x1="445" y1="82" x2="445" y2="120" stroke="#334155" stroke-width="2"/>
+    
+  <rect x="20" y="120" width="150" height="150" rx="10" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="95" y="150" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#2563eb">EJECUTIVO</text>
+  <text x="95" y="182" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >Presidencia de</text><text x="95" y="198" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >la República</text>
+  <text x="95" y="232" font-family="Arial, sans-serif" font-size="12" text-anchor="middle"  font-style="italic" fill="#475569">aplica las leyes</text>
+    
+  <rect x="195" y="120" width="150" height="150" rx="10" fill="#047857" fill-opacity="0.14" stroke="#047857" stroke-width="2.5"/>
+  <text x="270" y="150" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#047857">LEGISLATIVO</text>
+  <text x="270" y="182" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >Diputados (500)</text><text x="270" y="198" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >y Senado (128)</text>
+  <text x="270" y="232" font-family="Arial, sans-serif" font-size="12" text-anchor="middle"  font-style="italic" fill="#475569">hace las leyes</text>
+    
+  <rect x="370" y="120" width="150" height="150" rx="10" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="445" y="150" font-family="Arial, sans-serif" font-size="15" text-anchor="middle"  font-weight="bold" fill="#7c3aed">JUDICIAL</text>
+  <text x="445" y="182" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >Suprema Corte</text><text x="445" y="198" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e293b" >y tribunales</text>
+  <text x="445" y="232" font-family="Arial, sans-serif" font-size="12" text-anchor="middle"  font-style="italic" fill="#475569">interpreta las leyes</text>
+    <text x="270" y="292" font-family="Arial, sans-serif" font-size="11" text-anchor="middle"  fill="#475569">Ningún poder puede concentrar a los otros dos (artículo 49)</text></svg>

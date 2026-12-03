@@ -1330,3 +1330,48 @@
 }
 .msg-contenido .katex { font-size: 1.05em; overflow-wrap: normal; }
 .msg-contenido li { margin: 0.15rem 0; }
+
+/* ===== Simuladores ===== */
+.sim-hero {
+  background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #0d9488);
+  color: #fff;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+}
+.sim-hero h2 { margin: 0 0 0.3rem; font-size: 1.9rem; }
+.sim-hero p { margin: 0; opacity: 0.92; }
+.sim-avance { display: inline-block; margin-top: 0.9rem; padding: 0.35rem 1rem; border-radius: 20px; background: rgba(255,255,255,0.2); font-weight: 600; font-size: 0.9rem; }
+.sim-pagina { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+.sim-buscar { display: block; width: 100%; box-sizing: border-box; margin: 1.2rem 0 0.9rem; padding: 0.85rem 1.1rem; border: 2px solid #e2e8f0; border-radius: 12px; font: inherit; background: #fff; }
+.sim-buscar:focus { outline: none; border-color: #7c3aed; }
+.sim-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.3rem; }
+.sim-filtro { border: 2px solid #e2e8f0; background: #fff; color: #334155; padding: 0.45rem 0.95rem; border-radius: 20px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.sim-filtro[aria-pressed="true"] { background: var(--materia); border-color: var(--materia); color: #fff; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
+.sim-tarjeta { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: #1e293b; box-shadow: var(--sombra); transition: transform 0.2s, box-shadow 0.2s; }
+.sim-tarjeta:hover, .sim-tarjeta:focus-visible { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+.sim-portada { position: relative; display: flex; align-items: center; justify-content: center; height: 96px; font-size: 2.9rem; background: linear-gradient(135deg, var(--materia), var(--materia2)); }
+.sim-visto { position: absolute; top: 8px; right: 8px; background: #fff; color: #166534; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 20px; }
+.sim-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem; }
+.sim-cuerpo h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.sim-cuerpo p { margin: 0 0 0.8rem; color: #64748b; font-size: 0.88rem; line-height: 1.45; }
+.sim-pie { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: auto; font-size: 0.78rem; font-weight: 700; color: var(--materia); }
+.sim-vacio { padding: 2rem; text-align: center; color: #64748b; }
+.sim-credito { margin-top: 2rem; text-align: center; color: #64748b; font-size: 0.8rem; }
+.sim-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
+.sim-barra h2 { margin: 0; font-size: 1.35rem; color: var(--materia); }
+.sim-reto { margin: 1rem 0; padding: 0.9rem 1.1rem; border-left: 5px solid var(--materia); border-radius: 10px; background: #fff; box-shadow: var(--sombra); }
+.sim-marco { width: 100%; aspect-ratio: 1024 / 618; max-height: 78vh; border: 0; border-radius: 14px; background: #fff; box-shadow: var(--sombra); display: block; }
+.sim-marco.propio { aspect-ratio: auto; max-height: none; height: 620px; }
+.sim-guardado { color: #166534 !important; font-size: 0.76rem !important; font-weight: 600; }
+.sim-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.sim-boton { border: 0; border-radius: 10px; padding: 0.7rem 1.1rem; font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; background: #e2e8f0; color: #1e293b; }
+.sim-boton.principal { background: var(--materia); color: #fff; }
+@media (max-width: 700px) {
+  .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .sim-portada { height: 72px; font-size: 2.2rem; }
+  .sim-cuerpo { padding: 0.75rem; }
+  .sim-cuerpo h3 { font-size: 0.92rem; }
+  .sim-cuerpo p { font-size: 0.8rem; }
+  .sim-pie { flex-direction: column; gap: 0.15rem; }
+}

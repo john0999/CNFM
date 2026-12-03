@@ -9,7 +9,8 @@
 
 const MATERIAS_GRUPOS = [
   { id: 'ciencias', titulo: 'Ciencias y matemáticas' },
-  { id: 'humanidades', titulo: 'Lenguas, humanidades y tecnología' }
+  { id: 'lenguas', titulo: 'Lenguas y tecnología' },
+  { id: 'humanidades', titulo: 'Humanidades y sociales' }
 ];
 
 const MATERIAS = [
@@ -63,7 +64,7 @@ const MATERIAS = [
   },
   {
     id: 'lengua',
-    grupo: 'humanidades',
+    grupo: 'lenguas',
     nombre: 'Lengua',
     titulo: 'Lengua y Comunicación',
     descripcion: 'Lectura, escritura, oralidad y textos de Chiapas.',
@@ -75,7 +76,7 @@ const MATERIAS = [
   },
   {
     id: 'ingles',
-    grupo: 'humanidades',
+    grupo: 'lenguas',
     nombre: 'Inglés',
     titulo: 'Inglés',
     descripcion: 'Del nivel A1 al B1 con situaciones reales de tu comunidad.',
@@ -99,7 +100,7 @@ const MATERIAS = [
   },
   {
     id: 'cultura-digital',
-    grupo: 'humanidades',
+    grupo: 'lenguas',
     nombre: 'Cultura Digital',
     titulo: 'Cultura Digital',
     descripcion: 'Ciudadanía digital, software libre, algoritmos, datos y creación de contenido.',
@@ -108,6 +109,43 @@ const MATERIAS = [
     color: '#047857',
     color2: '#10b981',
     datos: () => typeof CULTURA_DIGITAL !== 'undefined' ? CULTURA_DIGITAL : null
+  },
+  {
+    id: 'ciencias-sociales',
+    grupo: 'humanidades',
+    nombre: 'Ciencias Sociales',
+    titulo: 'Ciencias Sociales',
+    descripcion: 'Estado, ciudadanía, desigualdades, migraciones y juventudes.',
+    icono: 'fa-people-group',
+    emoji: '🤝',
+    color: '#c2410c',
+    color2: '#f97316',
+    datos: () => typeof CIENCIAS_SOCIALES !== 'undefined' ? CIENCIAS_SOCIALES : null
+  },
+  {
+    id: 'laboratorio-investigacion',
+    grupo: 'humanidades',
+    nombre: 'Laboratorio de Investigación',
+    titulo: 'Laboratorio de Investigación',
+    descripcion: 'Investiga una problemática de tu comunidad: de la pregunta a la propuesta.',
+    icono: 'fa-magnifying-glass-chart',
+    emoji: '🔬',
+    color: '#4338ca',
+    color2: '#6366f1',
+    datos: () => typeof LABORATORIO_INVESTIGACION !== 'undefined' ? LABORATORIO_INVESTIGACION : null
+  },
+  {
+    id: 'formacion-socioemocional',
+    grupo: 'humanidades',
+    nombre: 'Formación Socioemocional',
+    titulo: 'Currículum Ampliado',
+    descripcion: 'Formación Socioemocional: ciudadanía, salud, deporte, sexualidad y género, y arte.',
+    icono: 'fa-heart-circle-check',
+    emoji: '💗',
+    color: '#be185d',
+    color2: '#ec4899',
+    unidad: 'ámbito', // sus cursos son ámbitos, no semestres
+    datos: () => typeof FORMACION_SOCIOEMOCIONAL !== 'undefined' ? FORMACION_SOCIOEMOCIONAL : null
   }
 ];
 

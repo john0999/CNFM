@@ -3,8 +3,14 @@
    Estructura: raíz con index.html, sw.js, /css /js /images /views
    ============================================================ */
 
-const CACHE_VERSION = 'v29'; // ⬅️ Sube este número cada vez que actualices
+const CACHE_VERSION = 'v35'; // ⬅️ Sube este número cada vez que actualices
 const CACHE_NAME = `quantix-ciencias-${CACHE_VERSION}`;
+
+// Los simuladores PhET pesan mucho (2 a 8 MB cada uno): no se descargan al instalar.
+// Cada uno se guarda al abrirlo, en una caché aparte que no se borra al actualizar.
+// Si reemplazas el archivo de un simulador, sube el número de esta caché.
+const CACHE_SIMULADORES = 'quantix-simuladores-v1';
+const ES_SIMULADOR = /\/views\/(ciencias|quimica|fisica|matematicas)\/[^/]+\.html$/;
 
 // Detecta la ruta base automáticamente (funciona en raíz o subcarpeta)
 const BASE = self.registration.scope;
@@ -36,7 +42,8 @@ const ASSETS = [
   // Imágenes de Ciencias Naturales (diagramas)
   ...[
     'esferas-terrestres', 'capas-atmosfera', 'fotosintesis', 'piramide-energia', 'ciclo-carbono',
-    'celula', 'adn', 'mitosis', 'miller-urey', 'ciclo-5e', 'ciclo-investigacion', 'grafica-tortillero'
+    'celula', 'adn', 'mitosis', 'miller-urey', 'ciclo-5e', 'ciclo-investigacion', 'grafica-tortillero',
+    'biomas-clima', 'capacidad-carga', 'sucesion-ecologica', 'ciclo-carbono-oceano'
   ].map(nombre => BASE + `images/ciencias/${nombre}.svg`),
 
   // Imágenes de Física (diagramas)
@@ -74,28 +81,30 @@ const ASSETS = [
     'diagrama-flujo', 'partes-computadora', 'redes-alcance'
   ].map(nombre => BASE + `images/cultura-digital/${nombre}.svg`),
 
+  // Imágenes de Ciencias Sociales (diagramas)
+  ...[
+    'division-poderes', 'interseccionalidad', 'piramide-normativa'
+  ].map(nombre => BASE + `images/ciencias-sociales/${nombre}.svg`),
+
+  // Imágenes de Laboratorio de Investigación (diagramas)
+  ...[
+    'cronograma-gantt', 'embudo-delimitacion', 'proceso-investigacion'
+  ].map(nombre => BASE + `images/laboratorio/${nombre}.svg`),
+
+  // Imágenes de Formación Socioemocional (diagramas)
+  ...[
+    'ambitos', 'semaforo-relaciones', 'dimensiones-sexualidad'
+  ].map(nombre => BASE + `images/socioemocional/${nombre}.svg`),
+
   // JS raíz
   BASE + 'js/app.js',
 
   // Views
-  BASE + 'views/matematicas/RectaNumerica.html',
-  BASE + 'views/matematicas/RectaNumericaOperaciones.html',
-  BASE + 'views/matematicas/graficandocuadraticas.html',
-  BASE + 'views/matematicas/modelodeareas.html',
-  BASE + 'views/matematicas/modeloalgebra.html',
-  BASE + 'views/matematicas/aritmetica.html',
-  BASE + 'views/ciencias/Transportedemembrana.html',
-  BASE + 'views/ciencias/Densidad.html',
-  BASE + 'views/ciencias/seleccionnatural.html',
-  BASE + 'views/ciencias/expresiongenetica.html',
-  BASE + 'views/quimica/BalanceoDeEcuaciones.html',
-  BASE + 'views/quimica/Concentracion.html',
-  BASE + 'views/quimica/ConstruyeunaMolecula.html',
-  BASE + 'views/quimica/ConstruyeUnAtomo.html',
-  BASE + 'views/quimica/EscaladepH.html',
-  BASE + 'views/quimica/Estadosdelamateria.html',
-  BASE + 'views/fisica/LabdeFuerzadeGravedad.html',
 
+
+  // Simuladores propios (ligeros)
+  ...['base.css', 'base.js', 'selva-lacandona.html', 'prestamos.html', 'es-estafa.html']
+    .map(nombre => BASE + `views/quantix/${nombre}`),
 
   // JS core
   BASE + 'js/core/router.js',
@@ -125,6 +134,9 @@ const ASSETS = [
   BASE + 'js/data/ingles-estudio.js',
   BASE + 'js/data/filosofia.js',
   BASE + 'js/data/cultura-digital.js',
+  BASE + 'js/data/ciencias-sociales.js',
+  BASE + 'js/data/laboratorio-investigacion.js',
+  BASE + 'js/data/formacion-socioemocional.js',
   BASE + 'js/data/materias.js',
   BASE + 'js/data/lengua.js',
   BASE + 'js/data/lengua-estudio.js',
@@ -144,6 +156,9 @@ const ASSETS = [
   BASE + 'js/views/vista-ingles.js',
   BASE + 'js/views/vista-filosofia.js',
   BASE + 'js/views/vista-cultura-digital.js',
+  BASE + 'js/views/vista-ciencias-sociales.js',
+  BASE + 'js/views/vista-laboratorio-investigacion.js',
+  BASE + 'js/views/vista-formacion-socioemocional.js',
   BASE + 'js/views/vista-matematicas.js',
   BASE + 'js/views/vista-ciencias.js',
   BASE + 'js/views/vista-quiz.js',
@@ -165,13 +180,45 @@ self.addEventListener('install', event => {
   );
 });
 
+/* Conserva los simuladores que versiones anteriores ya habían descargado */
+async function rescatarSimuladores() {
+  try {
+    const destino = await caches.open(CACHE_SIMULADORES);
+    for (const nombre of await caches.keys()) {
+      if (nombre === CACHE_SIMULADORES || !nombre.startsWith('quantix-')) continue;
+      const origen = await caches.open(nombre);
+      for (const peticion of await origen.keys()) {
+        if (!ES_SIMULADOR.test(new URL(peticion.url).pathname)) continue;
+        if (!(await destino.match(peticion.url))) await destino.put(peticion.url, await origen.match(peticion));
+      }
+    }
+  } catch (err) {
+    console.warn('⚠️ No se pudieron conservar los simuladores:', err);
+  }
+}
+
+/* Simulador: primero lo guardado; si no está, se descarga y se guarda */
+async function abrirSimulador(event, direccion) {
+  const cache = await caches.open(CACHE_SIMULADORES);
+  const guardado = await cache.match(direccion);
+  if (guardado) return guardado;
+  try {
+    const respuesta = await fetch(direccion);
+    if (respuesta.ok) event.waitUntil(cache.put(direccion, respuesta.clone()).catch(() => {}));
+    return respuesta;
+  } catch {
+    return new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;text-align:center;padding:2rem;background:#fff;color:#1e293b"><h2>📡 Sin internet</h2><p>Este simulador todavía no está guardado. Ábrelo una vez con internet y después funcionará sin conexión.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  }
+}
+
 /* ---------- ACTIVATE ---------- */
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys()
+    rescatarSimuladores()
+      .then(() => caches.keys())
       .then(keys => Promise.all(
         keys
-          .filter(k => k !== CACHE_NAME)
+          .filter(k => k !== CACHE_NAME && k !== CACHE_SIMULADORES)
           .map(k => {
             console.log('🧹 Borrando caché antigua:', k);
             return caches.delete(k);
@@ -192,6 +239,12 @@ self.addEventListener('fetch', event => {
   if (!request.url.startsWith(self.location.origin)) return;
 
   const url = new URL(request.url);
+
+  // 🔹 Simuladores pesados: solo se descargan al abrirlos
+  if (ES_SIMULADOR.test(url.pathname)) {
+    event.respondWith(abrirSimulador(event, url.origin + url.pathname));
+    return;
+  }
 
   // 🔹 Estrategia 1: HTML → network-first (siempre lo último, fallback offline)
   if (request.mode === 'navigate' || url.pathname.endsWith('.html')) {

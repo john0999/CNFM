@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosistema de la Selva Lacandona</title>
+<link rel="stylesheet" href="base.css">
+<style>body { --color: #15803d; } canvas + canvas { margin-top: 0.6rem; } #gV, #gJ { height: 190px; }</style>
+</head>
+<body>
+<h1>🌳 Ecosistema de la Selva Lacandona</h1>
+<p>Cambia las condiciones y presiona «Simular 60 años».</p>
+<div class="columnas">
+  <div>
+    <div id="controles"></div>
+    <div class="fila">
+      <button class="principal" id="correr">▶ Simular 60 años</button>
+      <button id="reiniciar">Reiniciar</button>
+    </div>
+    <p class="nota">Es un modelo simplificado con números inventados. Sirve para ver relaciones, no para predecir la selva real.</p>
+  </div>
+  <div>
+    <div class="datos">
+      <div class="dato"><small>Año</small><strong id="dA">0</strong></div>
+      <div class="dato"><small>🦌 Venados</small><strong id="dV">–</strong></div>
+      <div class="dato"><small>🐆 Jaguares</small><strong id="dJ">–</strong></div>
+    </div>
+    <canvas id="gV"></canvas>
+    <canvas id="gJ"></canvas>
+    <div class="mensaje" id="mensaje" aria-live="polite">Predice primero: ¿qué pasará con los venados si cambias los jaguares?</div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+const CONTROLES = [
+  ['V', '🦌 Venados al inicio', 10, 800, 10, 400, ''],
+  ['J', '🐆 Jaguares al inicio', 0, 60, 1, 18, ''],
+  ['selva', '🌳 Selva conservada', 10, 100, 5, 100, '%'],
+  ['cazaV', 'Caza de venados al año', 0, 40, 5, 0, '%'],
+  ['cazaJ', 'Caza de jaguares al año', 0, 40, 5, 0, '%']
+];
+$('controles').innerHTML = CONTROLES.map(([id, t, a, b, p, v]) => `
+  <div class="control"><label for="${id}"><span>${t}</span><span id="${id}T"></span></label>
+  <input type="range" id="${id}" min="${a}" max="${b}" step="${p}" value="${v}"></div>`).join('');
+
+let reloj = null;
+const valor = (id) => Number($(id).value);
+const textos = () => CONTROLES.forEach(([id, , , , , , u]) => $(id + 'T').textContent = $(id).value + u);
+
+// Los venados crecen hasta donde alcanza la selva; los jaguares dependen de los venados
+function simular() {
+  const paso = 0.05, K = 10 * valor('selva');
+  let V = valor('V'), J = valor('J');
+  const serie = { V: [V], J: [J] };
+  for (let t = 1; t <= 60 / paso; t++) {
+    const come = 10 * V / (V + 300);
+    const dV = 0.5 * V * (1 - V / K) - come * J - valor('cazaV') / 100 * V;
+    const dJ = J * (0.04 * come - 0.25 - valor('cazaJ') / 100);
+    V = Math.max(0, V + dV * paso);
+    J = Math.max(0, J + dJ * paso);
+    if (V < 2) V = 0;
+    if (J < 1) J = 0;
+    if (t % Math.round(1 / paso) === 0) { serie.V.push(V); serie.J.push(J); }
+  }
+  return serie;
+}
+
+function pintar(s, n) {
+  const opciones = { total: 60, etiquetaX: 'Años', texto: v => Math.round(v) };
+  dibujarLineas($('gV'), [{ nombre: 'Venados', color: '#b45309', puntos: s.V.slice(0, n + 1) }], opciones);
+  dibujarLineas($('gJ'), [{ nombre: 'Jaguares', color: '#15803d', puntos: s.J.slice(0, n + 1) }], opciones);
+  $('dA').textContent = n;
+  $('dV').textContent = Math.round(s.V[n]);
+  $('dJ').textContent = Math.round(s.J[n]);
+}
+
+function explicar(s) {
+  const V = s.V[60], J = s.J[60], K = 10 * valor('selva');
+  if (V === 0) return 'Los venados desaparecieron. Sin presas, los jaguares tampoco pueden sobrevivir.';
+  if (valor('J') === 0) return `Sin jaguares, los venados cambian hasta acercarse a ${Math.round(V)}. Los limitan el alimento, el espacio y la caza. Muchos venados comen más plantas y la selva se recupera menos.`;
+  if (J === 0 && valor('cazaJ') > 0) return 'Los jaguares desaparecieron. La caza influyó: morían más de los que nacían.';
+  if (J === 0 && K <= 500) return 'Los jaguares desaparecieron. Con menos selva hay menos venados, y no alcanzó la comida.';
+  if (J === 0) return 'Los jaguares desaparecieron. No había suficientes venados para todos.';
+  if (J < valor('J') * 0.5) return 'Los jaguares bajaron mucho, pero siguen vivos. ¿Qué cambio les ayudaría más?';
+  return 'Las dos especies siguen vivas. Los venados alimentan a los jaguares y los jaguares controlan a los venados.';
+}
+
+function parar() { clearInterval(reloj); reloj = null; }
+
+$('correr').onclick = () => {
+  parar();
+  const s = simular();
+  let n = 0;
+  $('mensaje').textContent = 'Simulando…';
+  reloj = setInterval(() => {
+    pintar(s, n);
+    if (n++ === 60) { parar(); $('mensaje').textContent = explicar(s); }
+  }, 60);
+};
+function inicio() {
+  parar(); textos();
+  pintar({ V: [valor('V')], J: [valor('J')] }, 0);
+}
+$('reiniciar').onclick = () => { CONTROLES.forEach(([id, , , , , v]) => $(id).value = v); inicio(); };
+$('controles').oninput = () => { inicio(); $('mensaje').textContent = 'Cambiaste las condiciones. ¿Qué crees que pasará?'; };
+window.addEventListener('resize', () => { if (!reloj) inicio(); });
+inicio();
+</script>
+</body>
+</html>

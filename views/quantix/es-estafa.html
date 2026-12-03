@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Es estafa?</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { --color: #047857; }
+.celular { max-width: 520px; margin: 0.5rem 0 1rem; padding: 1rem; border-radius: 16px; background: #ecfdf5; }
+.celular small { color: #475569; font-weight: 600; }
+.globo { margin-top: 0.5rem; padding: 0.8rem 1rem; border-radius: 4px 14px 14px 14px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow-wrap: anywhere; }
+input[type=text] { width: 100%; max-width: 520px; padding: 0.8rem 1rem; border: 2px solid #cbd5e1; border-radius: 10px; font: inherit; }
+.medidor { max-width: 520px; height: 14px; margin: 0.7rem 0; border-radius: 8px; background: #e2e8f0; overflow: hidden; }
+.medidor div { height: 100%; width: 0; transition: width 0.2s; }
+</style>
+</head>
+<body>
+<h1>🕵️ ¿Es estafa?</h1>
+<div class="fila">
+  <button id="bM" aria-pressed="true">Mensajes sospechosos</button>
+  <button id="bC" aria-pressed="false">Contraseñas</button>
+</div>
+
+<section id="mensajes">
+  <p>Lee el mensaje y decide. Los mensajes son inventados.</p>
+  <div class="datos">
+    <div class="dato"><small>Mensaje</small><strong id="dN"></strong></div>
+    <div class="dato"><small>Aciertos</small><strong id="dP">0</strong></div>
+  </div>
+  <div id="juego">
+    <div class="celular"><small id="de"></small><div class="globo" id="texto"></div></div>
+    <div class="fila">
+      <button class="principal" id="si">🚨 Es sospechoso</button>
+      <button class="principal" id="no">✅ Parece confiable</button>
+    </div>
+  </div>
+  <div class="mensaje" id="respuesta" aria-live="polite" hidden></div>
+  <p><button id="sigue" hidden>Siguiente →</button></p>
+</section>
+
+<section id="claves" hidden>
+  <p><strong>No escribas tu contraseña real.</strong> Inventa una para probar. Lo que escribes no se guarda ni se envía.</p>
+  <input type="text" id="clave" placeholder="Escribe una contraseña inventada" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Contraseña inventada">
+  <div class="medidor"><div id="barra"></div></div>
+  <div class="mensaje" id="consejo" aria-live="polite"></div>
+</section>
+
+<script src="base.js"></script>
+<script>
+// [quién lo manda, texto, ¿sospechoso?, explicación]
+const MENSAJES = [
+  ['Número desconocido', '¡Felicidades! Ganaste un celular. Paga $150 de envío hoy en premio-gratiis.example o lo pierdes.', true, 'Te piden dinero por un premio, te apuran y la dirección es rara.'],
+  ['Banco', 'Tu cuenta será bloqueada. Responde con tu NIP y el código que te llegó.', true, 'Un banco no te pide el NIP ni los códigos por mensaje. No los compartas con nadie.'],
+  ['Grupo del plantel', 'Mañana la clase de Matemáticas será en el salón 4. Traigan su cuaderno.', false, 'No pide dinero, datos ni abrir enlaces. Si dudas, pregunta a tu docente.'],
+  ['Tu prima (número nuevo)', 'Cambié de número. Tuve una emergencia, deposítame $2,000 ya y no le digas a nadie.', true, 'Pide dinero, prisa y secreto. Llama al número que ya conocías para comprobar.'],
+  ['Oferta de trabajo', 'Gana $1,500 al día viendo videos. Sin experiencia. Solo paga $300 de inscripción.', true, 'Promete mucho dinero fácil y cobra por entrar.'],
+  ['Biblioteca', 'Tu libro vence el viernes. Puedes renovarlo en el mostrador.', false, 'Da un aviso sin pedir datos ni pagos. Puedes confirmarlo en la biblioteca.'],
+  ['Apoyo escolar', 'Tu beca está lista. Para liberarla manda foto de tu INE, tu CURP y tu tarjeta por este chat.', true, 'Piden documentos por un chat desconocido. Consulta solo la página o las oficinas oficiales.'],
+  ['Contacto', 'Mira, sales en este video 😱 fotos-tuyas.example/entrar. Pon tu contraseña para verlo.', true, 'Usa la curiosidad para robar tu cuenta. Avísale a tu contacto: quizá le robaron la suya.'],
+  ['Código que acabas de pedir', 'Tu código para entrar es 482 913. No lo compartas con nadie.', false, 'Es normal si tú lo pediste en ese momento. Si no lo pediste, no lo uses ni lo compartas.'],
+  ['Alguien que conociste en línea', 'Mándame una foto íntima. Si no, les cuento a todos que hablamos.', true, 'Es chantaje. No mandes nada, guarda pruebas, bloquea y cuéntale a un adulto de confianza. No es tu culpa.']
+];
+let n = 0, puntos = 0;
+
+function mostrar() {
+  const [de, texto] = MENSAJES[n];
+  $('dN').textContent = `${n + 1} de ${MENSAJES.length}`;
+  $('dP').textContent = puntos;
+  $('de').textContent = 'De: ' + de;
+  $('texto').textContent = texto;
+  $('juego').hidden = false;
+  $('si').disabled = $('no').disabled = false;
+  $('respuesta').hidden = $('sigue').hidden = true;
+}
+
+function responder(sospechoso) {
+  const [, , correcto, porque] = MENSAJES[n];
+  const acerto = sospechoso === correcto;
+  if (acerto) puntos++;
+  $('dP').textContent = puntos;
+  $('si').disabled = $('no').disabled = true;
+  $('respuesta').hidden = $('sigue').hidden = false;
+  $('respuesta').className = 'mensaje ' + (acerto ? 'bien' : 'mal');
+  $('respuesta').textContent = (acerto ? '¡Correcto! ' : 'Fíjate bien. ') + porque;
+  $('sigue').textContent = n + 1 < MENSAJES.length ? 'Siguiente →' : 'Ver resultado';
+}
+
+$('si').onclick = () => responder(true);
+$('no').onclick = () => responder(false);
+$('sigue').onclick = () => {
+  if (++n < MENSAJES.length) return mostrar();
+  if (n > MENSAJES.length) { n = puntos = 0; return mostrar(); }
+  $('juego').hidden = true;
+  $('respuesta').className = 'mensaje';
+  $('respuesta').textContent = `Acertaste ${puntos} de ${MENSAJES.length}. Señales de alerta: prisa, secreto, dinero, premios, datos personales y enlaces raros. Ante la duda, comprueba por otro medio.`;
+  $('sigue').textContent = 'Jugar otra vez';
+};
+
+/* ===== Contraseñas ===== */
+const COMUNES = ['123456', 'password', 'contraseña', 'qwerty', 'abc123', 'teamo', 'mexico', 'chiapas', 'hola', 'admin'];
+function revisar() {
+  const c = $('clave').value, baja = c.toLowerCase(), consejos = [];
+  const tipos = [/[a-zñáéíóú]/, /[A-ZÑÁÉÍÓÚ]/, /\d/, /[^\wñÑáéíóúÁÉÍÓÚ]|_/].filter(r => r.test(c)).length;
+  const comun = COMUNES.some(p => baja.includes(p));
+  const repetida = /(.)\1{3,}/.test(c) || (c.length > 5 && new Set(baja).size < 5);
+  if (c.length < 14) consejos.push('hazla más larga, de 14 caracteres o más');
+  if (comun) consejos.push('quita palabras o números muy comunes');
+  if (repetida) consejos.push('no repitas tanto los mismos caracteres');
+  if (tipos < 3 && c.length < 18) consejos.push('mezcla mayúsculas, números y símbolos');
+  let nivel = Math.min(100, c.length * 5 + tipos * 5);
+  if (comun || repetida) nivel = Math.min(nivel, 25);
+  if (c.length < 8) nivel = Math.min(nivel, 30);
+  const nombre = nivel < 45 ? 'Débil' : nivel < 80 ? 'Regular' : 'Fuerte';
+  $('barra').style.width = (c ? nivel : 0) + '%';
+  $('barra').style.background = nivel < 45 ? '#dc2626' : nivel < 80 ? '#ca8a04' : '#16a34a';
+  $('consejo').textContent = !c
+    ? 'Una buena idea: une cuatro palabras que no tengan relación y que solo tú elijas. No uses tu nombre ni tu fecha de nacimiento.'
+    : `${nombre}. ${consejos.length ? 'Consejo: ' + consejos.join('; ') + '.' : 'Usa una distinta en cada cuenta y activa la verificación en dos pasos.'}`;
+}
+$('clave').oninput = revisar;
+
+function ver(juego) {
+  $('mensajes').hidden = !juego;
+  $('claves').hidden = juego;
+  $('bM').setAttribute('aria-pressed', juego);
+  $('bC').setAttribute('aria-pressed', !juego);
+}
+$('bM').onclick = () => ver(true);
+$('bC').onclick = () => ver(false);
+mostrar();
+revisar();
+</script>
+</body>
+</html>

@@ -33,7 +33,7 @@ const AGENTE = {
         bienvenida: `¡Hola! 👋 Soy CienTIA, tu asistente de Quantix.
 
 Puedo ayudarte con:
-- 📚 Dudas de Ciencias, Química, Física, Matemáticas, Inglés, Lengua, Filosofía y Cultura Digital
+- 📚 Dudas de Ciencias, Química, Física, Matemáticas, Inglés, Lengua, Filosofía, Cultura Digital, Ciencias Sociales, Laboratorio de Investigación y Formación Socioemocional
 - ✏️ Explicaciones paso a paso
 - 💡 Ejemplos contextualizados a Chiapas
 

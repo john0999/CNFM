@@ -1,194 +1,155 @@
 /* ==========================================================
-   VIEW - SIMULADORES (estilos inline)
+   VIEW - SIMULADORES
+   #/simuladores        → galería con buscador y filtros
+   #/simuladores/<id>   → simulador dentro de Quantix, con un reto
 ========================================================== */
 
 const VistaSimuladores = {
-  render(contenedor) {
-    const s = SIMULADORES;
+  CLAVE: 'quantix_simuladores_vistos',
+  filtro: 'todos',
+  busqueda: '',
+
+  vistos() {
+    try { return JSON.parse(localStorage.getItem(this.CLAVE) || '[]'); } catch { return []; }
+  },
+
+  marcarVisto(id) {
+    const vistos = this.vistos();
+    if (vistos.includes(id)) return;
+    try { localStorage.setItem(this.CLAVE, JSON.stringify([...vistos, id])); } catch {}
+  },
+
+  materiaDe(sim) {
+    return MATERIAS.find(m => m.id === sim.materia);
+  },
+
+  render(contenedor, { id } = {}) {
+    const sim = id && SIMULADORES.lista.find(s => s.id === id);
+    return sim ? this.renderSimulador(contenedor, sim) : this.renderGaleria(contenedor);
+  },
+
+  /* ===== Galería ===== */
+  renderGaleria(contenedor) {
+    const { lista } = SIMULADORES;
+    const probados = lista.filter(s => this.vistos().includes(s.id)).length;
+    const materias = MATERIAS.filter(m => lista.some(s => s.materia === m.id));
 
     contenedor.innerHTML = `
-      <!-- ===== HEADER ===== -->
-      <div style="
-        background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
-        color: #ffffff;
-        padding: 3rem 1.5rem;
-        text-align: center;
-      ">
-        <h2 style="
-          font-size: 2rem;
-          margin: 0 0 0.5rem 0;
-          line-height: 1.2;
-        ">${s.titulo}</h2>
-        <p style="
-          opacity: 0.95;
-          max-width: 650px;
-          margin: 0 auto 1.5rem auto;
-          font-size: 1.05rem;
-        ">${s.subtitulo}</p>
-        <p style="
-          opacity: 0.85;
-          max-width: 700px;
-          margin: 0 auto;
-          font-size: 0.9rem;
-          font-style: italic;
-        ">${s.intro}</p>
+      <div class="sim-hero">
+        <h2>🧪 ${SIMULADORES.titulo}</h2>
+        <p>${SIMULADORES.subtitulo}</p>
+        <span class="sim-avance">Has probado ${probados} de ${lista.length}</span>
       </div>
-
-      <!-- ===== BOTÓN VOLVER ===== -->
-      <div style="
-        max-width: 1200px;
-        margin: 1.5rem auto 0 auto;
-        padding: 0 1.5rem;
-      ">
-        <button onclick="Router.ir('home')" style="
-          background: #f1f5f9;
-          color: #1e293b;
-          padding: 0.6rem 1.2rem;
-          border: none;
-          border-radius: 8px;
-          font-weight: 600;
-          cursor: pointer;
-          font-size: 0.95rem;
-          transition: background 0.25s;
-        " onmouseover="this.style.background='#0d9488';this.style.color='#fff';"
-           onmouseout="this.style.background='#f1f5f9';this.style.color='#1e293b';">
-          ← Volver al inicio
-        </button>
-      </div>
-
-      <!-- ===== CONTENIDO ===== -->
-      <div style="
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 2rem 1.5rem 4rem 1.5rem;
-      ">
-        ${s.categorias.map(cat => this.renderCategoria(cat)).join('')}
+      <div class="sim-pagina">
+        <button class="btn-volver" onclick="Router.ir('home')">← Volver al inicio</button>
+        <input type="search" class="sim-buscar" id="simBuscar" placeholder="🔍 Buscar: átomo, gravedad, parábola…" aria-label="Buscar simulador">
+        <div class="sim-filtros" id="simFiltros">
+          <button type="button" class="sim-filtro" data-filtro="todos" style="--materia: #475569;">Todos (${lista.length})</button>
+          ${materias.map(m => `
+            <button type="button" class="sim-filtro" data-filtro="${m.id}" style="--materia: ${m.color};">
+              ${m.emoji} ${m.nombre} (${lista.filter(s => s.materia === m.id).length})
+            </button>`).join('')}
+        </div>
+        <div class="sim-grid" id="simGrid" aria-live="polite"></div>
+        <p class="sim-credito">${SIMULADORES.credito}</p>
       </div>
     `;
+
+    // Al volver de un simulador se conserva lo que se estaba buscando
+    const buscar = document.getElementById('simBuscar');
+    buscar.value = this.busqueda;
+    buscar.addEventListener('input', () => {
+      this.busqueda = buscar.value;
+      this.pintarTarjetas();
+    });
+    document.getElementById('simFiltros').addEventListener('click', (e) => {
+      const boton = e.target.closest('.sim-filtro');
+      if (!boton) return;
+      this.filtro = boton.dataset.filtro;
+      this.pintarTarjetas();
+    });
+    this.pintarTarjetas();
+    this.buscarGuardados();
   },
 
-  renderCategoria(categoria) {
-    return `
-      <!-- ===== CATEGORÍA: ${categoria.nombre} ===== -->
-      <section style="margin-bottom: 3rem;">
-        
-        <h3 style="
-          font-size: 1.5rem;
-          color: ${categoria.color};
-          margin: 0 0 1.2rem 0;
-          padding-bottom: 0.5rem;
-          border-bottom: 3px solid ${categoria.color};
-          display: inline-block;
-        ">${categoria.nombre}</h3>
-
-        <div style="
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-          gap: 1.2rem;
-          margin-top: 1rem;
-        ">
-          ${categoria.simuladores.map(sim => this.renderTarjeta(sim, categoria.color)).join('')}
-        </div>
-      </section>
-    `;
+  // Simuladores que ya se pueden abrir sin internet (los guarda sw.js)
+  guardados: [],
+  async buscarGuardados() {
+    if (!window.caches || !navigator.serviceWorker?.controller) return;
+    try {
+      const claves = await Promise.all(SIMULADORES.lista.map(s => caches.match(new URL(s.url, location.href).href)));
+      this.guardados = SIMULADORES.lista.filter((s, i) => claves[i]).map(s => s.id);
+      if (document.getElementById('simGrid')) this.pintarTarjetas();
+    } catch {}
   },
 
-  renderTarjeta(sim, color) {
-    // Colores según nivel
-    const coloresNivel = {
-      "Básico": { bg: "#dcfce7", text: "#166534" },
-      "Intermedio": { bg: "#fef3c7", text: "#92400e" },
-      "Avanzado": { bg: "#fee2e2", text: "#991b1b" }
-    };
-    const nivel = coloresNivel[sim.nivel] || coloresNivel["Básico"];
+  pintarTarjetas() {
+    const consulta = Utils.normalizar(this.busqueda.trim());
+    const vistos = this.vistos();
 
-    return `
-      <a href="${sim.url}" 
-        
-         rel="noopener noreferrer"
-         style="
-           display: flex;
-           flex-direction: column;
-           justify-content: space-between;
-           background: #ffffff;
-           border-radius: 12px;
-           padding: 1.3rem;
-           text-decoration: none;
-           color: #1e293b;
-           box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-           border-top: 4px solid ${color};
-           transition: transform 0.25s, box-shadow 0.25s;
-           min-height: 220px;
-         "
-         onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)';"
-         onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.08)';">
-        
-        <!-- Icono -->
-        <div>
-          <div style="
-            font-size: 2rem;
-            margin-bottom: 0.6rem;
-            line-height: 1;
-          ">🔬</div>
+    document.querySelectorAll('.sim-filtro').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.filtro === this.filtro)));
 
-          <h4 style="
-            color: #0f766e;
-            margin: 0 0 0.5rem 0;
-            font-size: 1.05rem;
-            line-height: 1.3;
-          ">${sim.nombre}</h4>
+    const resultado = SIMULADORES.lista.filter(s => {
+      if (this.filtro !== 'todos' && s.materia !== this.filtro) return false;
+      const texto = `${s.nombre} ${s.descripcion} ${s.reto} ${this.materiaDe(s).nombre} ${s.nivel}`;
+      return Utils.normalizar(texto).includes(consulta);
+    });
 
-          <p style="
-            color: #64748b;
-            font-size: 0.88rem;
-            line-height: 1.5;
-            margin: 0 0 0.8rem 0;
-          ">${sim.descripcion}</p>
+    document.getElementById('simGrid').innerHTML = resultado.map(s => {
+      const m = this.materiaDe(s);
+      return `
+        <a class="sim-tarjeta" href="#/simuladores/${s.id}" style="--materia: ${m.color}; --materia2: ${m.color2};">
+          <div class="sim-portada">
+            <span aria-hidden="true">${s.icono}</span>
+            ${vistos.includes(s.id) ? '<span class="sim-visto">✓ Probado</span>' : ''}
+          </div>
+          <div class="sim-cuerpo">
+            <h3>${s.nombre}</h3>
+            <p>${s.descripcion}</p>
+            ${this.guardados.includes(s.id) ? '<p class="sim-guardado">📥 Listo sin internet</p>' : ''}
+            <div class="sim-pie"><span>${m.nombre} · ${s.nivel}</span><span>Abrir →</span></div>
+          </div>
+        </a>`;
+    }).join('') || '<p class="sim-vacio" style="grid-column: 1 / -1;">No hay simuladores con esa búsqueda. Prueba otra palabra o elige «Todos».</p>';
+  },
+
+  /* ===== Simulador abierto dentro de Quantix ===== */
+  renderSimulador(contenedor, sim) {
+    const m = this.materiaDe(sim);
+    this.marcarVisto(sim.id);
+
+    contenedor.innerHTML = `
+      <div class="sim-pagina" style="--materia: ${m.color};">
+        <div class="sim-barra">
+          <h2>${sim.icono} ${sim.nombre}</h2>
+          <button class="btn-volver" onclick="Router.ir('simuladores')">← Todos los simuladores</button>
         </div>
-
-        <!-- Meta: nivel + idioma -->
-        <div style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 0.5rem;
-          flex-wrap: wrap;
-          margin-top: 0.5rem;
-        ">
-          <span style="
-            background: ${nivel.bg};
-            color: ${nivel.text};
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.25rem 0.7rem;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-          ">${sim.nivel}</span>
-
-          <span style="
-            font-size: 0.75rem;
-            color: #64748b;
-            font-weight: 600;
-          ">🌐 ${sim.idioma}</span>
+        <div class="sim-reto"><strong>🎯 Tu reto:</strong> ${sim.reto}</div>
+        <iframe class="sim-marco ${sim.propio ? 'propio' : ''}" id="simMarco" src="${sim.url}" title="Simulador: ${sim.nombre}" allow="fullscreen" allowfullscreen></iframe>
+        <div class="sim-acciones">
+          <button type="button" class="sim-boton principal" id="simPantalla">⛶ Pantalla completa</button>
+          <a class="sim-boton" href="${sim.url}" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+          <a class="sim-boton" href="#/${m.id}">Estudiar ${m.nombre}</a>
         </div>
-
-        <!-- Botón visual -->
-        <div style="
-          margin-top: 0.8rem;
-          padding-top: 0.8rem;
-          border-top: 1px dashed #e2e8f0;
-          color: ${color};
-          font-weight: 700;
-          font-size: 0.85rem;
-          display: flex;
-          align-items: center;
-          gap: 0.3rem;
-        ">
-          Abrir simulador
-          <span style="font-size: 1rem;">→</span>
-        </div>
-      </a>
+        <p class="sim-credito">${sim.propio
+          ? 'Simulador hecho por Quantix.'
+          : `La primera vez descarga unos megas; después abre sin internet. En el celular, gira la pantalla.<br>${SIMULADORES.credito}`}</p>
+      </div>
     `;
+
+    const boton = document.getElementById('simPantalla');
+    const marco = document.getElementById('simMarco');
+    // Los simuladores propios avisan su altura para verse completos
+    if (sim.propio) {
+      const ajustar = (e) => {
+        if (!marco.isConnected) return window.removeEventListener('message', ajustar);
+        if (e.source === marco.contentWindow && e.data?.quantixAltura > 0) marco.style.height = `${Math.ceil(e.data.quantixAltura)}px`;
+      };
+      window.addEventListener('message', ajustar);
+    }
+    // Algunos celulares (iPhone) no permiten pantalla completa
+    if (!marco.requestFullscreen) boton.remove();
+    else boton.addEventListener('click', () => marco.requestFullscreen().catch(() => {}));
   }
 };

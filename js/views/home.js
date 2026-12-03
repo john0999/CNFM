@@ -79,8 +79,8 @@ const VistaHome = {
         id: 'simuladores',
         titulo: 'Simuladores',
         icono: '🧪',
-        descripcion: 'Practica con experimentos virtuales de PhET y GeoGebra.',
-        meta: { temas: 24, semestres: 0 },
+        descripcion: 'Practica con experimentos virtuales de PhET.',
+        meta: { temas: SIMULADORES.lista.length, semestres: 0, unidad: 'simuladores' },
         clase: 'simuladores'
       },
       {
@@ -101,7 +101,7 @@ const VistaHome = {
           <p>${m.descripcion}</p>
         </div>
         <div class="meta">
-          <span>📖 ${m.meta.temas} temas</span>
+          <span>📖 ${m.meta.temas} ${m.meta.unidad || 'temas'}</span>
           ${m.meta.cursos ? `<span>🎓 ${m.meta.cursos} ${m.meta.cursos === 1 ? 'curso' : 'cursos'}</span>` : ''}
         </div>
       </div>

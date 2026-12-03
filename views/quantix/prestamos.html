@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Préstamos y Ahorro</title>
+<link rel="stylesheet" href="base.css">
+<style>body { --color: #2563eb; }</style>
+</head>
+<body>
+<h1>💰 Préstamos y Ahorro</h1>
+<p>El interés puede trabajar en tu contra o a tu favor. Mueve los controles y compara.</p>
+<div class="fila">
+  <button id="bP" aria-pressed="true">Pedir prestado</button>
+  <button id="bA" aria-pressed="false">Ahorrar</button>
+</div>
+<div class="columnas">
+  <div>
+    <div class="control"><label for="monto"><span id="montoN"></span><span id="montoT"></span></label><input type="range" id="monto"></div>
+    <div class="control"><label for="tasa"><span>Interés al año</span><span id="tasaT"></span></label><input type="range" id="tasa"></div>
+    <div class="control"><label for="meses"><span>Tiempo</span><span id="mesesT"></span></label><input type="range" id="meses" min="3" max="60" step="1" value="12"></div>
+    <p class="nota">Se calcula cada mes, con interés compuesto. Un préstamo real puede cobrar además comisiones, seguros e impuestos.</p>
+  </div>
+  <div>
+    <div class="datos" id="datos"></div>
+    <canvas id="grafica"></canvas>
+    <div class="mensaje" id="mensaje" aria-live="polite"></div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+let modo = 'prestamo';
+const RANGOS = {
+  prestamo: { monto: [500, 50000, 500, 10000], tasa: [0, 200, 1, 60], nombre: 'Te prestan' },
+  ahorro: { monto: [50, 2000, 50, 300], tasa: [0, 15, 0.5, 6], nombre: 'Guardas cada mes' }
+};
+
+function cambiar(nuevo) {
+  modo = nuevo;
+  $('bP').setAttribute('aria-pressed', modo === 'prestamo');
+  $('bA').setAttribute('aria-pressed', modo === 'ahorro');
+  for (const id of ['monto', 'tasa']) {
+    const [min, max, step, valor] = RANGOS[modo][id];
+    Object.assign($(id), { min, max, step });
+    $(id).value = valor;
+  }
+  $('montoN').textContent = RANGOS[modo].nombre;
+  calcular();
+}
+
+const dato = (t, v) => `<div class="dato"><small>${t}</small><strong>${v}</strong></div>`;
+
+function calcular() {
+  const monto = Number($('monto').value), anual = Number($('tasa').value), n = Number($('meses').value);
+  const i = anual / 100 / 12;
+  $('montoT').textContent = pesos(monto);
+  $('tasaT').textContent = anual + ' %';
+  $('mesesT').textContent = n + ' meses';
+  const texto = { total: n, etiquetaX: 'Meses', texto: pesos };
+
+  if (modo === 'prestamo') {
+    const pago = i ? monto * i / (1 - Math.pow(1 + i, -n)) : monto / n;
+    let debe = monto, pagado = 0;
+    const deuda = [debe], suma = [0];
+    for (let m = 1; m <= n; m++) {
+      debe = Math.max(0, debe * (1 + i) - pago);
+      pagado += pago;
+      deuda.push(debe); suma.push(pagado);
+    }
+    const interes = pagado - monto;
+    $('datos').innerHTML = dato('Pago al mes', pesos(pago)) + dato('Pagas en total', pesos(pagado)) + dato('Solo de interés', pesos(interes));
+    dibujarLineas($('grafica'), [
+      { nombre: 'Lo que debes', color: '#dc2626', puntos: deuda },
+      { nombre: 'Lo que has pagado', color: '#2563eb', puntos: suma }
+    ], texto);
+    $('mensaje').textContent = i === 0
+      ? 'Sin interés, devuelves lo mismo que te prestaron.'
+      : `Por cada $100 que te prestaron, devuelves ${pesos(pagado / monto * 100)}. Si alargas el tiempo, pagas menos al mes, pero más en total.`;
+  } else {
+    let total = 0;
+    const con = [0], sin = [0];
+    for (let m = 1; m <= n; m++) {
+      total = total * (1 + i) + monto;
+      con.push(total); sin.push(monto * m);
+    }
+    $('datos').innerHTML = dato('Guardaste', pesos(monto * n)) + dato('Ganaste de interés', pesos(total - monto * n)) + dato('Tienes en total', pesos(total));
+    dibujarLineas($('grafica'), [
+      { nombre: 'Con interés', color: '#15803d', puntos: con },
+      { nombre: 'Sin interés', color: '#94a3b8', puntos: sin }
+    ], texto);
+    $('mensaje').textContent = 'El interés compuesto da interés también sobre el interés que ya ganaste. Se nota más con el tiempo. Recuerda que los precios también suben.';
+  }
+}
+
+$('bP').onclick = () => cambiar('prestamo');
+$('bA').onclick = () => cambiar('ahorro');
+['monto', 'tasa', 'meses'].forEach(id => $(id).oninput = calcular);
+window.addEventListener('resize', calcular);
+cambiar('prestamo');
+</script>
+</body>
+</html>

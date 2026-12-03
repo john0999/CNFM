@@ -96,6 +96,8 @@
     display: none;
     width: auto;
     max-width: none;
+    max-height: none;
+    overflow-y: visible;
     margin-top: 0.3rem;
     padding: 0.2rem 0 0.4rem 0.4rem;
     border: none;

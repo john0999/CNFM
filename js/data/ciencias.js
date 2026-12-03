@@ -914,6 +914,318 @@ No metal + O₂ → óxido ácido &nbsp;&nbsp;&nbsp;(S + O₂ → SO₂)<br>
           { pregunta: "Un biodigestor transforma el estiércol en:", opciones: ["Gas para cocinar y abono", "Agua potable", "Electricidad nuclear", "Plástico"], correcta: "Gas para cocinar y abono", explicacion: "Aprovecha la descomposición sin oxígeno." },
           { pregunta: "El café de sombra ayuda al ambiente porque:", opciones: ["Elimina todos los árboles", "Conserva árboles, aves, suelo y agua", "Usa más fertilizantes", "No necesita agua"], correcta: "Conserva árboles, aves, suelo y agua", explicacion: "Es una forma de agroforestería." }
         ]
+      },
+      {
+        id: "cnx3-6",
+        proposito: "Complementario · Progresión 2",
+        titulo: "Respiración Celular: Energía para Vivir",
+        icono: "🫁",
+        imagen: "linear-gradient(135deg, #dc2626, #9333ea)",
+        contenido: `
+          <div class="nota-estudio">
+            <strong>💡 Idea clave:</strong> Las plantas guardan la energía del Sol en el alimento. La <strong>respiración celular</strong> rompe ese alimento y libera energía que los seres vivos pueden usar.
+          </div>
+
+          <h4>La reacción</h4>
+          <p>La célula usa glucosa y oxígeno. Produce dióxido de carbono, agua y energía:</p>
+          <div class="formula">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energía (ATP)</div>
+          <p>El <strong>ATP</strong> es como una «batería» pequeña que la célula gasta para moverse, crecer y repararse. La otra parte de la energía sale como calor.</p>
+
+          <h4>¿Dónde ocurre?</h4>
+          <ul>
+            <li>Empieza en el <strong>citoplasma</strong>, donde la glucosa se parte en dos.</li>
+            <li>Termina en la <strong>mitocondria</strong>, donde se forma la mayor parte del ATP.</li>
+          </ul>
+
+          <h4>Fotosíntesis y respiración</h4>
+          <table class="tabla-estudio">
+            <tr><th></th><th>Fotosíntesis</th><th>Respiración celular</th></tr>
+            <tr><td>¿Quién la hace?</td><td>Plantas, algas y cianobacterias</td><td>Plantas, animales y muchos otros seres vivos</td></tr>
+            <tr><td>¿Dónde?</td><td>Cloroplasto (en plantas y algas)</td><td>Citoplasma y mitocondria</td></tr>
+            <tr><td>Usa</td><td>CO₂, agua y luz</td><td>Glucosa y oxígeno</td></tr>
+            <tr><td>Produce</td><td>Glucosa y oxígeno</td><td>CO₂, agua y ATP</td></tr>
+            <tr><td>Energía</td><td>La guarda</td><td>La libera</td></tr>
+          </table>
+
+          <div class="nota-estudio alerta">
+            <strong>⚠️ Cuidado:</strong> Las plantas <strong>también respiran</strong>, de día y de noche. De día, con luz, suelen producir más oxígeno del que usan.
+          </div>
+
+          <h4>La energía no se crea ni se destruye</h4>
+          <p>La energía de tu tortilla vino del Sol: el maíz la guardó y tu cuerpo la transforma en movimiento y calor.</p>
+
+          <h4>🛠️ Manos a la obra</h4>
+          <p>Pon levadura, agua tibia y azúcar en una botella con un globo en la boca. Espera 30 minutos. El globo se infla con CO₂. Ojo: con poco oxígeno, la levadura hace sobre todo <strong>fermentación</strong>, otra forma de obtener energía.</p>
+
+          <div class="ejemplo">
+            <strong>📍 Contexto Chiapas:</strong> Al subir de Tuxtla a San Cristóbal hay menos presión y entra menos oxígeno en cada respiración. Por eso puedes cansarte más: tus células necesitan oxígeno para obtener energía.
+          </div>
+        `,
+        actividades: [
+          { pregunta: "La respiración celular sirve para:", opciones: ["Fabricar luz", "Liberar energía del alimento", "Guardar agua", "Crear energía de la nada"], correcta: "Liberar energía del alimento", explicacion: "La energía guardada en la glucosa pasa al ATP y al calor." },
+          { pregunta: "La mayor parte del ATP se forma en:", opciones: ["La raíz", "El cloroplasto", "La pared celular", "La mitocondria"], correcta: "La mitocondria", explicacion: "Ahí termina la respiración con oxígeno." },
+          { pregunta: "La respiración con oxígeno produce:", opciones: ["Glucosa y luz", "CO₂, agua y ATP", "Solo oxígeno", "Nitrógeno"], correcta: "CO₂, agua y ATP", explicacion: "Es lo que queda al romper la glucosa." },
+          { pregunta: "¿Cuándo respiran las plantas?", opciones: ["Nunca", "Solo de día", "Solo de noche", "De día y de noche"], correcta: "De día y de noche", explicacion: "Sus células necesitan energía todo el tiempo." },
+          { pregunta: "El ATP es:", opciones: ["Un tipo de planta", "La energía lista para usarse en la célula", "Un gas del aire", "Un hueso"], correcta: "La energía lista para usarse en la célula", explicacion: "Funciona como una batería pequeña." }
+        ]
+      },
+      {
+        id: "cnx3-7",
+        proposito: "Complementario · Progresiones 4, 5 y 9",
+        titulo: "Energía Solar, Biomas y Productividad",
+        icono: "🌍",
+        imagen: "linear-gradient(135deg, #ca8a04, #15803d)",
+        contenido: `
+          <div class="nota-estudio">
+            <strong>💡 Idea clave:</strong> La luz del Sol no llega igual a todo el planeta. Junto con la lluvia, eso decide <strong>qué plantas y animales viven en cada lugar</strong>.
+          </div>
+
+          <h4>¿Por qué el ecuador es más cálido?</h4>
+          <p>Cerca del ecuador, los rayos del Sol llegan casi de frente y concentran su energía. Cerca de los polos llegan inclinados: la misma energía se reparte en más superficie y calienta menos.</p>
+
+          <figure class="diagrama-quimica">
+            <img src="images/ciencias/biomas-clima.svg" alt="Cuadro de biomas según la temperatura y la lluvia" loading="lazy">
+            <figcaption>La temperatura y la lluvia ayudan a explicar cada bioma. Es un esquema simplificado.</figcaption>
+          </figure>
+
+          <h4>¿Qué es un bioma?</h4>
+          <p>Es una gran región del planeta con clima y vegetación parecidos. Un bioma puede estar en varios continentes.</p>
+
+          <h4>Biomas principales</h4>
+          <table class="tabla-estudio">
+            <tr><th>Bioma</th><th>Clima</th><th>Vida típica</th></tr>
+            <tr><td>Selva tropical</td><td>Cálido, mucha lluvia</td><td>Árboles altos, monos, jaguar</td></tr>
+            <tr><td>Sabana</td><td>Cálido, con época seca</td><td>Pastos y árboles separados</td></tr>
+            <tr><td>Desierto</td><td>Muy poca lluvia</td><td>Cactus, reptiles</td></tr>
+            <tr><td>Bosque templado</td><td>Estaciones marcadas</td><td>Encinos, venados</td></tr>
+            <tr><td>Taiga</td><td>Frío largo</td><td>Pinos y abetos</td></tr>
+            <tr><td>Tundra</td><td>Muy frío</td><td>Musgos, líquenes</td></tr>
+          </table>
+
+          <h4>Productividad</h4>
+          <p>Es la rapidez con que las plantas y algas guardan energía y forman materia viva. Los consumidores dependen de ella.</p>
+          <div class="formula">Productividad neta = productividad bruta − respiración</div>
+          <p><strong>Bruta</strong> es toda la energía captada. <strong>Neta</strong> es la que queda después de que la planta usa una parte para vivir.</p>
+
+          <h4>¿Qué la aumenta o la limita?</h4>
+          <ul>
+            <li>Luz.</li>
+            <li>Agua.</li>
+            <li>Temperatura.</li>
+            <li>Nutrientes, como nitrógeno y fósforo.</li>
+          </ul>
+
+          <h4>Ejemplo</h4>
+          <p>Una selva capta 20 000 kcal por m² al año y sus plantas gastan 11 000 al respirar. Su productividad neta es 20 000 − 11 000 = <strong>9 000 kcal por m² al año</strong>. (Son cifras de ejercicio.)</p>
+
+          <h4>🛠️ Manos a la obra</h4>
+          <p>Alumbra una hoja de papel con una lámpara, primero de frente y luego inclinada, a la misma distancia. Marca la zona iluminada. ¿En cuál se reparte más la luz?</p>
+
+          <div class="ejemplo">
+            <strong>📍 Contexto Chiapas:</strong> La altura también cambia la vida. En Chiapas puedes ir del manglar de la costa al bosque de niebla de la Sierra Madre en pocas horas. Con suficiente luz, agua y calor, la Selva Lacandona es muy productiva.
+          </div>
+        `,
+        actividades: [
+          { pregunta: "El ecuador recibe más calor porque los rayos del Sol:", opciones: ["Llegan más inclinados", "Llegan casi de frente", "No llegan", "Vienen de la Luna"], correcta: "Llegan casi de frente", explicacion: "La energía se concentra en menos superficie." },
+          { pregunta: "Un bioma es:", opciones: ["Una célula", "Un solo animal", "Un tipo de roca", "Una gran región con clima y vegetación parecidos"], correcta: "Una gran región con clima y vegetación parecidos", explicacion: "Puede aparecer en varios continentes." },
+          { pregunta: "El bioma con muy poca lluvia es:", opciones: ["La selva tropical", "El desierto", "El manglar", "El bosque de niebla"], correcta: "El desierto", explicacion: "Sus seres vivos ahorran agua." },
+          { pregunta: "Si la productividad bruta es 10 000 y la respiración 4 000, la neta es:", opciones: ["40 000", "14 000", "4 000", "6 000"], correcta: "6 000", explicacion: "10 000 − 4 000 = 6 000." },
+          { pregunta: "¿Qué puede limitar la productividad?", opciones: ["Exceso de oxígeno normal del aire", "Falta de agua", "El color del cielo", "El nombre del lugar"], correcta: "Falta de agua", explicacion: "Sin agua baja la fotosíntesis." }
+        ]
+      },
+      {
+        id: "cnx3-8",
+        proposito: "Complementario · Progresión 10",
+        titulo: "Competencia y Crecimiento de las Poblaciones",
+        icono: "🦌",
+        imagen: "linear-gradient(135deg, #b45309, #4d7c0f)",
+        contenido: `
+          <div class="nota-estudio">
+            <strong>💡 Idea clave:</strong> Los recursos son limitados. Cuando varios seres vivos necesitan lo mismo, <strong>compiten</strong>, y eso frena su crecimiento y su reproducción.
+          </div>
+
+          <h4>Del individuo al ecosistema</h4>
+          <ul>
+            <li><strong>Población:</strong> individuos de la misma especie en un lugar.</li>
+            <li><strong>Comunidad:</strong> todas las poblaciones del lugar.</li>
+            <li><strong>Ecosistema:</strong> la comunidad más el agua, el suelo, la luz y el clima.</li>
+          </ul>
+
+          <h4>Tipos de competencia</h4>
+          <table class="tabla-estudio">
+            <tr><th>Tipo</th><th>Entre quiénes</th><th>Ejemplo</th></tr>
+            <tr><td>Intraespecífica</td><td>Misma especie</td><td>Dos venados machos por pareja</td></tr>
+            <tr><td>Interespecífica</td><td>Especies distintas</td><td>Maíz y maleza por luz y agua</td></tr>
+          </table>
+
+          <h4>El nicho</h4>
+          <p>Es el «oficio» de una especie: qué come, cuándo sale, dónde vive. Si dos especies usan exactamente los mismos recursos limitados, por lo común una desplaza a la otra. Muchas conviven porque <strong>se reparten</strong> los recursos: unas comen de día y otras de noche.</p>
+
+          <figure class="diagrama-quimica">
+            <img src="images/ciencias/capacidad-carga.svg" alt="Gráfica en forma de S: la población crece y se detiene en la capacidad de carga" loading="lazy">
+            <figcaption>La población crece rápido y luego se frena al acercarse a la capacidad de carga.</figcaption>
+          </figure>
+
+          <h4>Capacidad de carga</h4>
+          <p>Es el número máximo de individuos que un lugar puede sostener por mucho tiempo. Puede cambiar, por ejemplo, en una sequía.</p>
+
+          <h4>Factores que limitan</h4>
+          <table class="tabla-estudio">
+            <tr><th>Dependen de cuántos hay</th><th>No dependen de cuántos hay</th></tr>
+            <tr><td>Alimento y agua</td><td>Huracán</td></tr>
+            <tr><td>Enfermedades contagiosas</td><td>Incendio</td></tr>
+            <tr><td>Depredadores</td><td>Helada</td></tr>
+          </table>
+
+          <h4>Ejemplo</h4>
+          <p>Un potrero da alimento para 20 vacas. Con 35, el pasto no se recupera, el suelo se erosiona y después alcanza para menos de 20.</p>
+
+          <h4>🛠️ Manos a la obra</h4>
+          <p>Siembra 3 frijoles en un vaso y 15 en otro igual, con la misma tierra y agua. Mide las plantas cada tres días durante dos semanas. ¿En cuál crecen menos? Explica por qué.</p>
+
+          <div class="ejemplo">
+            <strong>📍 Contexto Chiapas:</strong> Cuando el <strong>pez diablo</strong> (pleco) invade ríos y presas del sureste, compite con peces nativos y afecta a la pesca. Es una especie invasora en la cuenca del Grijalva.
+          </div>
+        `,
+        actividades: [
+          { pregunta: "Una población es:", opciones: ["Todas las especies", "Individuos de la misma especie en un lugar", "El suelo y el agua", "Un solo animal"], correcta: "Individuos de la misma especie en un lugar", explicacion: "Comparten lugar y especie." },
+          { pregunta: "Maíz y maleza que compiten por luz es competencia:", opciones: ["Imposible", "Intraespecífica", "Deportiva", "Interespecífica"], correcta: "Interespecífica", explicacion: "Son especies distintas." },
+          { pregunta: "La capacidad de carga es:", opciones: ["El peso de un animal", "El máximo de individuos que un lugar sostiene por mucho tiempo", "La altura de un árbol", "La lluvia diaria"], correcta: "El máximo de individuos que un lugar sostiene por mucho tiempo", explicacion: "Depende de los recursos." },
+          { pregunta: "Dos especies parecidas pueden convivir si:", opciones: ["Desaparecen", "Comen siempre lo mismo a la misma hora", "No necesitan energía", "Se reparten los recursos"], correcta: "Se reparten los recursos", explicacion: "Así compiten menos." },
+          { pregunta: "¿Qué factor limita más cuando la población crece?", opciones: ["Un huracán", "El alimento", "Una helada", "Un sismo"], correcta: "El alimento", explicacion: "Hay menos alimento para cada individuo." }
+        ]
+      },
+      {
+        id: "cnx3-9",
+        proposito: "Complementario · Progresión 11",
+        titulo: "Estabilidad y Sucesión Ecológica",
+        icono: "🌱",
+        imagen: "linear-gradient(135deg, #15803d, #0e7490)",
+        contenido: `
+          <div class="nota-estudio">
+            <strong>💡 Idea clave:</strong> Los ecosistemas cambian. Algunos aguantan los golpes y otros se dañan con facilidad. <strong>La madurez y la diversidad influyen</strong>.
+          </div>
+
+          <h4>Palabras clave</h4>
+          <table class="tabla-estudio">
+            <tr><th>Palabra</th><th>Significado</th></tr>
+            <tr><td>Perturbación</td><td>Cambio que altera el ecosistema: incendio, tala, huracán</td></tr>
+            <tr><td>Resistencia</td><td>Capacidad de no cambiar mucho ante un golpe</td></tr>
+            <tr><td>Resiliencia</td><td>Capacidad de recuperarse después</td></tr>
+            <tr><td>Estabilidad</td><td>Mantenerse o recuperarse con el tiempo</td></tr>
+          </table>
+
+          <h4>Sucesión ecológica</h4>
+          <p>Es el cambio ordenado de las especies de un lugar con el paso del tiempo.</p>
+
+          <figure class="diagrama-quimica">
+            <img src="images/ciencias/sucesion-ecologica.svg" alt="Etapas: suelo desnudo, hierbas, arbustos, árboles jóvenes y bosque maduro" loading="lazy">
+            <figcaption>Ejemplo de sucesión: del suelo sin plantas al bosque maduro.</figcaption>
+          </figure>
+
+          <h4>Dos tipos</h4>
+          <table class="tabla-estudio">
+            <tr><th>Tipo</th><th>¿Dónde empieza?</th><th>Ejemplo</th></tr>
+            <tr><td>Primaria</td><td>Donde no hay suelo</td><td>Lava o ceniza volcánica gruesa</td></tr>
+            <tr><td>Secundaria</td><td>Donde queda suelo</td><td>Milpa abandonada</td></tr>
+          </table>
+
+          <p>Las primeras especies se llaman <strong>pioneras</strong>: líquenes, musgos y hierbas. Preparan el lugar para otras. La sucesión secundaria suele ser más rápida porque ya hay suelo y semillas.</p>
+
+          <h4>Joven y maduro</h4>
+          <table class="tabla-estudio">
+            <tr><th></th><th>Joven</th><th>Maduro</th></tr>
+            <tr><td>Diversidad</td><td>Suele ser menor</td><td>Suele ser mayor</td></tr>
+            <tr><td>Crecimiento</td><td>Rápido</td><td>Más lento</td></tr>
+            <tr><td>Biomasa (materia viva)</td><td>Poca</td><td>Mucha</td></tr>
+            <tr><td>Relaciones entre especies</td><td>Pocas</td><td>Muchas</td></tr>
+            <tr><td>Ante un golpe</td><td>Más vulnerable</td><td>A menudo más estable</td></tr>
+          </table>
+
+          <div class="nota-estudio alerta">
+            <strong>⚠️ Cuidado:</strong> Un ecosistema maduro no es invencible. Si el daño es muy fuerte o se repite, puede pasar un límite y no volver a ser como antes.
+          </div>
+
+          <h4>Cambio que frena y cambio que crece</h4>
+          <ul>
+            <li><strong>Retroalimentación negativa:</strong> frena el cambio. Más conejos → más alimento para zorros → más zorros → menos conejos.</li>
+            <li><strong>Retroalimentación positiva:</strong> lo aumenta. Menos árboles → suelo más seco → más incendios → menos árboles.</li>
+          </ul>
+
+          <h4>🛠️ Manos a la obra</h4>
+          <p>Busca dos terrenos cercanos: uno con vegetación reciente y otro más antiguo. Cuenta cuántos tipos de plantas ves en un cuadro de 1 m por 1 m. Compara la diversidad.</p>
+
+          <div class="ejemplo">
+            <strong>📍 Contexto Chiapas:</strong> Después de la erupción del <strong>Chichonal</strong> en 1982, la vegetación cercana quedó destruida y las plantas volvieron poco a poco. En las milpas en descanso crece el <strong>acahual</strong>, un ejemplo de sucesión secundaria.
+          </div>
+        `,
+        actividades: [
+          { pregunta: "La resiliencia es:", opciones: ["La cantidad de lluvia", "La capacidad de recuperarse", "El número de vacas", "La altura del terreno"], correcta: "La capacidad de recuperarse", explicacion: "Se ve después de una perturbación." },
+          { pregunta: "Una milpa abandonada que se llena de plantas es sucesión:", opciones: ["Química", "Primaria", "Artificial", "Secundaria"], correcta: "Secundaria", explicacion: "Ya había suelo y semillas." },
+          { pregunta: "Las primeras especies en llegar se llaman:", opciones: ["Invasoras siempre", "Pioneras", "Carnívoras", "Extintas"], correcta: "Pioneras", explicacion: "Preparan el lugar para otras." },
+          { pregunta: "Un ecosistema joven suele ser:", opciones: ["Incapaz de cambiar", "Más diverso que uno maduro", "Invencible", "Más vulnerable"], correcta: "Más vulnerable", explicacion: "Tiene menos especies y relaciones." },
+          { pregunta: "Menos árboles causa más incendios, y más incendios causan menos árboles. Es:", opciones: ["Retroalimentación negativa", "Retroalimentación positiva", "Fotosíntesis", "Mutualismo"], correcta: "Retroalimentación positiva", explicacion: "El cambio se hace cada vez mayor." }
+        ]
+      },
+      {
+        id: "cnx3-10",
+        proposito: "Complementario · Progresiones 12 y 13",
+        titulo: "Servicios Ecosistémicos y Carbono en el Océano",
+        icono: "🌊",
+        imagen: "linear-gradient(135deg, #0369a1, #15803d)",
+        contenido: `
+          <div class="nota-estudio">
+            <strong>💡 Idea clave:</strong> La naturaleza nos da agua, alimento, aire limpio y clima estable. Esos beneficios se llaman <strong>servicios ecosistémicos</strong>.
+          </div>
+
+          <h4>Cuatro tipos</h4>
+          <table class="tabla-estudio">
+            <tr><th>Tipo</th><th>¿Qué nos da?</th><th>Ejemplo</th></tr>
+            <tr><td>Provisión</td><td>Cosas que usamos</td><td>Agua, madera, peces, plantas medicinales</td></tr>
+            <tr><td>Regulación</td><td>Control de procesos</td><td>Polinización, freno de inundaciones, captura de carbono</td></tr>
+            <tr><td>Culturales</td><td>Bienestar y sentido</td><td>Lugares sagrados, turismo, paisaje</td></tr>
+            <tr><td>Soporte</td><td>Base de los demás</td><td>Suelo, ciclos de nutrientes, fotosíntesis</td></tr>
+          </table>
+
+          <h4>¿Qué pasa si se pierden?</h4>
+          <p>Sin polinizadores bajan muchas cosechas. Sin bosque, el agua arrastra el suelo. Reemplazar esos servicios con máquinas es caro y a veces imposible.</p>
+
+          <figure class="diagrama-quimica">
+            <img src="images/ciencias/ciclo-carbono-oceano.svg" alt="El carbono pasa entre la atmósfera, los seres vivos, el océano y los combustibles fósiles" loading="lazy">
+            <figcaption>El carbono se mueve entre aire, seres vivos, océano y rocas.</figcaption>
+          </figure>
+
+          <h4>El océano y el carbono</h4>
+          <ul>
+            <li>El CO₂ del aire <strong>se disuelve</strong> en el agua. El agua fría disuelve más.</li>
+            <li>El <strong>fitoplancton</strong> usa CO₂ para hacer fotosíntesis.</li>
+            <li>Parte del carbono baja al fondo con restos de seres vivos.</li>
+            <li>El océano también <strong>regresa</strong> CO₂ al aire.</li>
+          </ul>
+
+          <h4>La materia se conserva</h4>
+          <p>Un átomo de carbono puede estar en el aire, luego en una hoja, en un conejo y otra vez en el aire. Cambia de lugar, pero no desaparece.</p>
+
+          <h4>El ciclo se desequilibra</h4>
+          <p>Al quemar petróleo, gas y carbón, y al talar, agregamos CO₂ más rápido de lo que la naturaleza lo retira. El océano absorbe aproximadamente una cuarta parte de lo que emitimos, pero eso tiene un costo: el agua se vuelve <strong>menos alcalina</strong>. Se llama <strong>acidificación</strong> y daña corales y animales con concha.</p>
+
+          <h4>Balance de energía de la Tierra</h4>
+          <p>El planeta recibe luz del Sol y emite calor al espacio. Con más gases de efecto invernadero sale menos calor del que entra, hasta que la Tierra se calienta.</p>
+
+          <h4>🛠️ Manos a la obra</h4>
+          <p>Haz una lista de diez cosas que usaste hoy. Escribe qué ecosistema las dio y qué tipo de servicio es. Sopla con un popote, sin aspirar, en agua con jugo de col morada: el cambio de color muestra que el CO₂ la hace más ácida.</p>
+
+          <div class="ejemplo">
+            <strong>📍 Contexto Chiapas:</strong> Los <strong>manglares de La Encrucijada</strong> dan peces y protegen la costa, y guardan mucho carbono en su suelo. El <strong>bosque de niebla de El Triunfo</strong> capta agua para comunidades y cafetales.
+          </div>
+        `,
+        actividades: [
+          { pregunta: "La polinización es un servicio de:", opciones: ["Provisión", "Regulación", "Transporte", "Comercio"], correcta: "Regulación", explicacion: "Controla un proceso del que dependen las cosechas." },
+          { pregunta: "El agua y la madera son servicios de:", opciones: ["Regulación", "Cultura", "Soporte", "Provisión"], correcta: "Provisión", explicacion: "Son cosas que usamos directamente." },
+          { pregunta: "El fitoplancton retira CO₂ mediante:", opciones: ["La respiración", "La fotosíntesis", "La combustión", "La erosión"], correcta: "La fotosíntesis", explicacion: "Usa CO₂ para formar su alimento." },
+          { pregunta: "La acidificación del océano se debe a:", opciones: ["La luz de la Luna", "La sal", "Los peces", "El CO₂ que se disuelve en el agua"], correcta: "El CO₂ que se disuelve en el agua", explicacion: "Daña corales y animales con concha." },
+          { pregunta: "En el ciclo del carbono, los átomos de carbono:", opciones: ["Se destruyen", "Cambian de lugar, pero no desaparecen", "Se crean cada día", "Solo están en el aire"], correcta: "Cambian de lugar, pero no desaparecen", explicacion: "La materia se conserva." }
+        ]
       }
     ]
   },

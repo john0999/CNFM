@@ -7,7 +7,7 @@
 const LENGUA = {
   1: {
     titulo: "Lengua y Comunicación I",
-    subtitulo: "Leer y escribir para pensarnos",
+    subtitulo: "Leer y escribir para pensarnos juntos",
     semestre: "Primer Semestre",
     clase: "s1",
     icono: "📖",

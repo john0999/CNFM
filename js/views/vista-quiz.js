@@ -165,7 +165,7 @@ const VistaQuiz = {
               <h3>${semestre.icono || ''} ${this.esc(semestre.titulo)}</h3>
               <p>${temas.length} temas · ${preguntas.length} preguntas ${this.insigniaRecord(clave)}</p>
             </div>
-            <a class="btn quiz-btn-materia" href="#/quiz/${materia.id}/sem-${sem}">Quiz del semestre · ${cuantas} preguntas</a>
+            <a class="btn quiz-btn-materia" href="#/quiz/${materia.id}/sem-${sem}">Quiz del ${materia.unidad || 'semestre'} · ${cuantas} preguntas</a>
           </div>
           <details class="quiz-temas">
             <summary>Practicar un tema</summary>
@@ -181,7 +181,7 @@ const VistaQuiz = {
     }).join('');
 
     contenedor.innerHTML = `
-      ${this.encabezado(`<i class="fa-solid ${materia.icono}"></i> ${this.esc(materia.titulo)}`, 'Elige un semestre completo o practica un tema en particular.', `linear-gradient(135deg, ${materia.color}, ${materia.color2})`)}
+      ${this.encabezado(`<i class="fa-solid ${materia.icono}"></i> ${this.esc(materia.titulo)}`, `Elige un ${materia.unidad || 'semestre'} completo o practica un tema en particular.`, `linear-gradient(135deg, ${materia.color}, ${materia.color2})`)}
       <div class="contenedor quiz-pagina">
         <div class="quiz-acciones-top">
           <button class="btn-volver" onclick="Router.ir('quiz')">← Todas las materias</button>
