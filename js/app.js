@@ -31,6 +31,7 @@ window.alRenderizarVista = (contenedor, { ruta, id }) => {
   if (!materia || !id?.startsWith('semestre-')) return;
 
   const sem = id.slice('semestre-'.length);
+  VistaHome.recordarCurso(materia, sem); // para «Continúa» en el inicio
   const preguntas = VistaQuiz.preguntasDeSemestre(materia, sem).length;
   if (!preguntas) return;
 

@@ -3,7 +3,7 @@
    Estructura: raíz con index.html, sw.js, /css /js /images /views
    ============================================================ */
 
-const CACHE_VERSION = 'v35'; // ⬅️ Sube este número cada vez que actualices
+const CACHE_VERSION = 'v36'; // ⬅️ Sube este número cada vez que actualices
 const CACHE_NAME = `quantix-ciencias-${CACHE_VERSION}`;
 
 // Los simuladores PhET pesan mucho (2 a 8 MB cada uno): no se descargan al instalar.
@@ -30,6 +30,7 @@ const ASSETS = [
 
   // Imágenes
   BASE + 'images/Quantix.png',
+  BASE + 'images/inicio-chiapas.svg',
 
   // Imágenes de Química (material de laboratorio y diagramas)
   ...[
